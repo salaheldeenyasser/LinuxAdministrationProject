@@ -1,0 +1,21 @@
+#!/bin/bash
+
+if [ $# -ne 3 ]; then
+	echo "please enter a proper arguments"
+	exit
+else
+	if [ $EUID -ne 0 ]; then
+		echo "please run with sudo"
+		exit
+	else
+		echo "$@"
+		useradd -N -s /bin/bash -m "$1"
+		echo "$1:$2" | chpasswd
+		id "$1"
+		groupadd -g 200 "$3"
+		usermod -aG "$3" "$1"
+		id "$1"
+		usermod -u 1600 -g "$3" "$1"
+		id "$1"
+	fi
+fi
